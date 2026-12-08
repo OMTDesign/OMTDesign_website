@@ -65,7 +65,7 @@ body::before{
 }
 body::after{
   content:"";
-  position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:.5;
+  position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:.575;
   background-image:linear-gradient(to right, rgba(22,35,46,.045) 1px, transparent 1px),
                    linear-gradient(to bottom, rgba(22,35,46,.045) 1px, transparent 1px);
   background-size:64px 64px;
@@ -113,6 +113,11 @@ p{ margin:0 0 1em }
 .eyebrow-red{ color:#a53a1c } .eyebrow-amber{ color:var(--amber-ink) }
 
 .section{ padding:clamp(64px,7vw,116px) 0 }
+/* the first band on a sub-page opens with .section's generous padding, which
+   leaves a bigger gap under the header than the homepage hero's tighter top
+   padding. Match the hero's value on that first band only; bands lower down
+   the page keep the deep spacing that separates them. */
+main > section:first-of-type{ padding-top:clamp(40px,4.5vw,74px) }
 .section-head{ max-width:740px; margin-bottom:clamp(30px,3vw,52px) }
 .section-sub{ color:var(--muted); font-size:1.06rem; margin-top:14px }
 
@@ -260,7 +265,7 @@ p{ margin:0 0 1em }
   background:linear-gradient(180deg, #fffaf0 0%, #fffdf8 42%, var(--card) 100%);
   border-block:1px solid #f2e3c9;
 }
-.section-solar .section-head h2{ color:#241a0d }
+.section-solar .section-head h1{ color:#241a0d }
 .solar-hero{ display:grid; grid-template-columns:1.06fr 1fr; gap:clamp(20px,3vw,42px); align-items:start }
 .solar-diagram{
   background:linear-gradient(170deg,#ffffff,#f4f8fc); border:1px solid var(--line);
@@ -290,8 +295,29 @@ p{ margin:0 0 1em }
 .legend text{ font-family:var(--sans); font-size:12.5px; fill:var(--muted) }
 .lg-hot{ fill:var(--red) } .lg-panel{ fill:#204063 }
 
-.solar-copy{ display:grid; gap:26px }
+.solar-copy{ display:grid; gap:26px; grid-column:2; grid-row:1/span 2 }
 .solar-copy h3{ display:flex; align-items:center; gap:10px; margin-bottom:12px }
+/* the qualification sits in a stat card directly under the animated array
+   diagram, mirroring the stat card under the photo on the drones page */
+.stats.stats-cred{
+  grid-column:1; grid-row:2; margin-top:0;
+  grid-template-columns:auto repeat(2,minmax(0,1fr)); align-items:center; gap:16px 22px;
+}
+.stats-cred > img{ width:92px; height:92px; border-radius:10px }
+.stats-cred .stat-num{ font-size:clamp(1.15rem,1.1vw + .75rem,1.6rem) }
+.stats-cred .stat:nth-child(2) .stat-num,
+.stats-cred .stat:nth-child(3) .stat-num{ color:var(--amber-ink) }
+.stats-cred .card-link{
+  grid-column:1/-1; border-top:1px solid var(--line); padding-top:12px;
+  color:var(--amber-ink); font-size:.88rem;
+}
+@media (max-width:900px){
+  .solar-copy{ grid-column:1; grid-row:auto }
+}
+@media (max-width:640px){
+  .stats.stats-cred{ grid-template-columns:auto minmax(0,1fr) }
+  .stats-cred .stat{ grid-column:2 }
+}
 .tag{
   font-family:var(--sans); font-size:.66rem; font-weight:750; letter-spacing:.12em; text-transform:uppercase;
   padding:5px 10px; border-radius:999px; border:1px solid; flex:none;
@@ -399,7 +425,14 @@ p{ margin:0 0 1em }
 /* ── splits (printing / design) ─────────────────────── */
 .split{ display:grid; grid-template-columns:.94fr 1.06fr; gap:clamp(24px,3.6vw,56px); align-items:center }
 .split-reverse{ grid-template-columns:1.06fr .94fr }
-.split-body h2{ margin-bottom:14px }
+.split-body h1, .split-body h2{ margin-bottom:14px }
+
+/* Seven pages put their page title in .section-head or a narrow column block instead of the
+   homepage hero. The tag is now <h1> for meaning and structure; this pins the size back to what
+   it was as an h2, so no heading on any page changes size, wraps differently, or moves. Only the
+   homepage hero keeps the large display size. */
+.section-head h1, .split-body h1, .about-copy h1, .contact-copy h1{
+  font-size:clamp(1.85rem,2.4vw + .6rem,2.9rem); line-height:1.1 }
 .split-body .section-sub{ margin-bottom:22px }
 .split-body .ticks{ margin-bottom:22px }
 .split-body .btn{ margin-top:22px }
@@ -421,7 +454,9 @@ p{ margin:0 0 1em }
 .show-dots{ position:absolute; left:50%; bottom:12px; transform:translateX(-50%); display:flex; gap:8px }
 .show-dot{ width:9px; height:9px; padding:0; border:0; border-radius:50%; background:rgba(255,255,255,.45); box-shadow:0 0 0 1px rgba(22,35,46,.35); cursor:pointer; transition:background .3s ease }
 .show-dot.is-active{ background:#fff }
-.section-tint{ background:linear-gradient(180deg,var(--paper-2),var(--paper)); border-block:1px solid var(--line) }
+/* same treatment as the Solar/Agriculture pages: no tinted background at all,
+   just the neutral hairline, so the fixed grid + wash shows through plainly */
+.section-tint{ background:none; border-block:1px solid var(--line) }
 
 .pills{ display:flex; flex-wrap:wrap; gap:8px }
 .pill{
@@ -447,7 +482,7 @@ p{ margin:0 0 1em }
 
 /* ── about ──────────────────────────────────────────── */
 .about-grid{ display:grid; grid-template-columns:1.05fr .95fr; gap:clamp(26px,3.4vw,52px); align-items:start }
-.about-copy h2{ margin-bottom:20px }
+.about-copy h1, .about-copy h2{ margin-bottom:20px }
 blockquote{
   margin:0; padding:0 0 0 22px; border-left:3px solid var(--amber);
   font-family:var(--serif); font-size:clamp(1.08rem,.7vw + .9rem,1.34rem); line-height:1.55; color:#25333f;
@@ -470,6 +505,31 @@ blockquote{
 .fact b{ display:block; font-size:.7rem; letter-spacing:.13em; text-transform:uppercase; color:var(--muted); font-weight:700 }
 .fact span{ font-size:.94rem }
 .contact-meta{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:22px }
+
+/* ── thermography credentials (about.html / solar.html) ─── */
+.cred-split{ display:grid; grid-template-columns:.78fr 1.22fr; gap:clamp(24px,3.4vw,54px); align-items:center }
+.cred-figure{ margin:0; display:grid; justify-items:center; align-content:center; gap:12px; text-align:center }
+.cred-figure img{ width:min(270px,62vw); height:auto; filter:drop-shadow(0 16px 34px rgba(22,35,46,.16)) }
+.cred-figure figcaption{ color:var(--muted); font-size:.86rem; max-width:32ch }
+.cred-copy h2{ margin-bottom:16px }
+.cred-pills{ display:flex; flex-wrap:wrap; gap:8px; margin:18px 0 0 }
+.pill-amber{ color:var(--amber-ink); border-color:#ecd6ae; background:#fff6e6 }
+.pill-mono{ font-family:var(--mono); font-size:.78rem; letter-spacing:.02em }
+.cred-copy .ticks{ margin-top:22px }
+.cred-copy .btn{ margin-top:24px }
+
+/* small trust strip on the solar page, under the section head */
+.cred-strip{
+  display:flex; flex-wrap:wrap; align-items:center; gap:16px;
+  margin:-10px 0 clamp(28px,2.8vw,46px); padding:14px 18px;
+  background:var(--card); border:1px solid #eeddba; border-radius:var(--r-lg); box-shadow:var(--shadow-1);
+}
+.cred-strip img{ width:78px; height:78px; flex:none }
+.cred-strip .cs-text{ display:grid; gap:3px; margin-right:auto; min-width:220px }
+.cred-strip .cs-text > b{ font-size:1rem }
+.cred-strip .cs-text span{ color:var(--muted); font-size:.86rem }
+.cred-strip .cs-text span b{ font:inherit; color:var(--ink-2) }
+.cred-strip .card-link{ color:var(--amber-ink) }
 
 /* ── contact / form ─────────────────────────────────── */
 .contact-grid{ display:grid; grid-template-columns:.95fr 1.05fr; gap:clamp(26px,3.6vw,54px); align-items:start }
@@ -521,7 +581,7 @@ blockquote{
   background:linear-gradient(180deg, #f3f9ee 0%, #fafdf7 42%, var(--card) 100%);
   border-block:1px solid #dcead4;
 }
-.section-agri .section-head h2{ color:#152214 }
+.section-agri .section-head h1{ color:#152214 }
 .section-agri .step-n{ color:#276039 }
 .section-agri .who-card{ background:rgba(255,255,255,.8); border-color:#cfe0c8 }
 .section-agri .who{ margin-top:14px }
@@ -606,6 +666,35 @@ blockquote{
 .service-promo .sp-text span{ color:var(--muted); font-size:.93rem }
 .service-promo .sp-arrow{ font-size:1.35rem; color:var(--green); font-weight:700 }
 
+
+/* ── Solar + agriculture pages ──────────────────────────
+   The dedicated colour schemes have been retired: these pages now use the
+   default (homepage) theme — the same paper, blueprint wash, header, footer
+   and nav as every other page. The one page-scoped rule left is a reset of
+   the section that wraps their content: the homepage uses these classes for
+   its tinted solar/agri bands, so on the dedicated pages the band reverts to
+   a plain section with a neutral hairline instead. */
+body.page-solar .section-solar,
+body.page-agri  .section-agri{
+  background:none;
+  border-block:1px solid var(--line);
+}
+body.page-solar .section-solar .section-head h1,
+body.page-agri  .section-agri .section-head h1{ color:var(--ink) }
+
+/* ── the rule where the header meets the page ────────────────
+   Every page shows a hairline along the bottom edge of the header while the page
+   is at the top. It is not drawn by the header (its own border stays transparent
+   until you scroll) — it is the top edge of the first band on the page:
+   .section-tint on About and Printing, and the bordered bands on Solar and
+   Agriculture (neutral hairlines on the dedicated pages). Home, Design, Drones
+   and Contact open with a band that has no edge rule of its own, which is why
+   the line was missing there. Adding it to
+   any first band that isn't already drawing one puts all pages in line. */
+main > section:first-of-type:not(.section-tint):not(.section-solar):not(.section-agri){
+  border-top:1px solid var(--line);
+}
+
 /* ── responsive ─────────────────────────────────────── */
 /* ── header: stop the nav crowding the quote button at mid widths ── */
 @media (max-width:1180px){
@@ -638,7 +727,8 @@ blockquote{
   .lede{ max-width:60ch }
 }
 @media (max-width:900px){
-  .solar-hero,.drone-grid,.split,.split-reverse,.about-grid,.contact-grid,.media-pair{ grid-template-columns:1fr }
+  .solar-hero,.drone-grid,.split,.split-reverse,.about-grid,.cred-split,.contact-grid,.media-pair{ grid-template-columns:1fr }
+  .cred-split{ row-gap:clamp(26px,6vw,48px) }
   .drone-grid>figure{ grid-area:auto }
   .drone-grid .service-list{ grid-area:auto; align-self:auto }
   .drone-grid .stats.stats-square{ grid-area:auto; align-self:auto; margin-top:clamp(30px,3.2vw,52px) }
@@ -648,6 +738,10 @@ blockquote{
 }
 @media (max-width:620px){
   .cards-4,.steps,.who-grid,.stats,.field-row,.fact-grid,.contact-meta{ grid-template-columns:1fr }
+  .cred-strip{ padding:12px 14px; gap:12px }
+  .cred-strip img{ width:64px; height:64px }
+  .cred-strip .cs-text{ min-width:0; margin-right:0 }
+  .cred-pills .pill{ font-size:.74rem }
   .hero-points{ flex-direction:column; gap:8px }
   .chip{ padding:8px 11px; max-width:44% } .chip b{ font-size:1.06rem }
   .chip span{ font-size:.68rem }
@@ -668,6 +762,7 @@ blockquote{
   body::before,body::after,.to-top,.progress,.nav-toggle,.site-header,.ticker,.cta-band .btn,.form{ display:none !important }
   body{ background:#fff; color:#000 }
   .section{ padding:18px 0 }
+  main > section:first-of-type{ padding-top:18px }
   .card,.shot,.solar-diagram{ box-shadow:none }
 }
 
